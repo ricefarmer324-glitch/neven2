@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9f6;
+    color: #1a1a2e;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 60px 40px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(233,196,106,0.08);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(100,180,255,0.07);
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e9c46a;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #e9c46a; }
+  .hero p {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    background: #fff;
+    border-bottom: 2px solid #eee;
+    padding: 0 24px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-tab {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: #888;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: #1a1a2e; }
+  .nav-tab.active { color: #0f3460; border-bottom-color: #0f3460; font-weight: 600; }
+
+  .content { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 0.95rem;
+    color: #777;
+    margin-bottom: 36px;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  @media(max-width:600px) { .compare-grid { grid-template-columns: 1fr; } }
+
+  .tense-card {
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pret-card {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    color: white;
+  }
+  .imp-card {
+    background: linear-gradient(135deg, #2d6a4f, #1b4332);
+    color: white;
+  }
+  .tense-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+  }
+  .tense-card .subtitle {
+    font-size: 0.8rem;
+    opacity: 0.65;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tense-card ul { list-style: none; }
+  .tense-card ul li {
+    font-size: 0.9rem;
+    opacity: 0.88;
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tense-card ul li:last-child { border-bottom: none; }
+  .tense-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    opacity: 0.5;
+  }
+  .tense-card .emoji-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 2rem;
+    opacity: 0.2;
+  }
+
+  .conj-table-wrap {
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid #eee;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  .conj-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: #f0f4ff;
+    padding: 14px 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0f3460;
+  }
+  .conj-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 14px 20px;
+    border-top: 1px solid #f5f5f5;
+    font-size: 0.92rem;
+    transition: background 0.15s;
+  }
+  .conj-row:hover { background: #fafbff; }
+  .conj-row .pronoun { color: #888; font-weight: 400; }
+  .conj-row .form-pret { color: #0f3460; font-weight: 600; }
+  .conj-row .form-imp { color: #2d6a4f; font-weight: 600; }
+  .conj-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 24px 0 10px;
+  }
+  .conj-label.pret { color: #0f3460; }
+  .conj-label.imp { color: #2d6a4f; }
+
+  .verb-select-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .verb-btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1.5px solid #dde;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+  .verb-btn:hover { border-color: #0f3460; color: #0f3460; }
+  .verb-btn.active { background: #0f3460; color: white; border-color: #0f3460; }
+
+  .keyword-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  @media(max-width:600px) { .keyword-grid { grid-template-columns: 1fr; } }
+
+  .keyword-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    border: 1.5px solid #eee;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  }
+  .keyword-card h4 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .keyword-card.pret h4 { color: #0f3460; }
+  .keyword-card.imp h4 { color: #2d6a4f; }
+  .kw-list { list-style: none; }
+  .kw-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .kw-list li:last-child { border-bottom: none; }
+  .kw-list .kw { font-weight: 600; color: #1a1a2e; }
+  .kw-list .kw-en { color: #999; font-size: 0.8rem; }
+
+  .timeline-wrap {
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid #eee;
+    padding: 32px 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  .timeline-visual {
+    position: relative;
+    height: 60px;
+    margin: 20px 0 28px;
+  }
+  .tl-line {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    background: #ddd;
+    transform: translateY(-50%);
+  }
+  .tl-arrow {
+    position: absolute;
+    right: -2px; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 10px solid #ddd;
+  }
+  .tl-now {
+    position: absolute;
+    right: 20px; top: -18px;
+    font-size: 11px;
+    color: #999;
+    font-weight: 500;
+  }
+  .tl-past {
+    position: absolute;
+    left: 0; top: -18px;
+    font-size: 11px;
+    color: #999;
+    font-weight: 500;
+  }
+  .tl-dot {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px currentColor;
+  }
+  .tl-dot.pret { background: #0f3460; color: #0f3460; }
+  .tl-dot.imp { background: #2d6a4f; color: #2d6a4f; }
+  .tl-bar {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 8px;
+    border-radius: 4px;
+    background: #2d6a4f;
+    opacity: 0.5;
+  }
+  .tl-label {
+    position: absolute;
+    bottom: -4px;
+    font-size: 10px;
+    font-weight: 600;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .tl-label.pret { color: #0f3460; }
+  .tl-label.imp { color: #2d6a4f; }
+
+  .example-card {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #eee;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    transition: box-shadow 0.2s;
+  }
+  .example-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .example-card .situation {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 14px;
+  }
+  .example-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media(max-width:580px) { .example-pair { grid-template-columns: 1fr; } }
+  .example-item { }
+  .example-item .label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .example-item.pret .label { color: #0f3460; }
+  .example-item.imp .label { color: #2d6a4f; }
+  .example-item .es {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+  .example-item .en {
+    font-size: 0.85rem;
+    color: #888;
+  }
+  .highlight-pret { color: #0f3460; font-weight: 700; font-style: normal; }
+  .highlight-imp { color: #2d6a4f; font-weight: 700; font-style: normal; }
+
+  .quiz-card {
+    background: white;
+    border-radius: 16px;
+    border: 1.5px solid #eee;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+  }
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+  }
+  .quiz-context {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 22px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media(max-width:500px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #dde;
+    background: #fafafa;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.18s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: #0f3460; background: #f0f4ff; color: #0f3460; }
+  .quiz-opt.correct { background: #d8f3dc; border-color: #2d6a4f; color: #1b4332; }
+  .quiz-opt.wrong { background: #ffe5e5; border-color: #c0392b; color: #7b241c; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    font-size: 0.9rem;
+    padding: 14px 18px;
+    border-radius: 10px;
+    display: none;
+    margin-top: 8px;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: #d8f3dc; color: #1b4332; }
+  .quiz-feedback.wrong { background: #ffe5e5; color: #7b241c; }
+  .quiz-score {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 8px;
+  }
+  .quiz-score span { font-weight: 700; color: #0f3460; font-size: 1.1rem; }
+
+  .rule-block {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #eee;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .rule-block h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rule-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rule-icon.pret { background: #e8eeff; color: #0f3460; }
+  .rule-icon.imp { background: #e8f5ee; color: #2d6a4f; }
+  .rule-block p { font-size: 0.9rem; color: #555; line-height: 1.7; }
+  .rule-block .example-mini {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    border-left: 3px solid #dde;
+  }
+  .rule-block.pret .example-mini { border-left-color: #0f3460; }
+  .rule-block.imp .example-mini { border-left-color: #2d6a4f; }
+
+  .irreg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .irreg-card {
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid #eee;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .irreg-card .inf {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-bottom: 10px;
+  }
+  .irreg-card .root { font-size: 1.1rem; font-weight: 700; color: #0f3460; margin-bottom: 6px; }
+  .irreg-card .forms { font-size: 0.82rem; color: #666; line-height: 1.7; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge-pret { background: #e8eeff; color: #0f3460; }
+  .badge-imp { background: #e8f5ee; color: #2d6a4f; }
+
+  hr.divider { border: none; border-top: 1.5px solid #f0f0f0; margin: 32px 0; }
+
+  .tip-box {
+    background: #fffbf0;
+    border: 1.5px solid #e9c46a;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    font-size: 0.9rem;
+    color: #5a4000;
+  }
+  .tip-box strong { color: #3d2c00; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Spanish Grammar</div>
+  <h1>Pretérito <span>vs</span> Imperfecto</h1>
+  <p>A complete guide to mastering the two most essential Spanish past tenses — when to use each, how to conjugate, and how to avoid common mistakes.</p>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-tab" onclick="showSection('conjugation')">Conjugation</button>
+  <button class="nav-tab" onclick="showSection('keywords')">Keywords & Cues</button>
+  <button class="nav-tab" onclick="showSection('examples')">Side-by-Side</button>
+  <button class="nav-tab" onclick="showSection('rules')">Rules & Tips</button>
+  <button class="nav-tab" onclick="showSection('quiz')">Quiz</button>
+</div>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <div class="section-title">The Core Difference</div>
+    <div class="section-sub">Both tenses talk about the past — but they frame it completely differently.</div>
+
+    <div class="compare-grid">
+      <div class="tense-card pret-card">
+        <div class="emoji-badge">⚡</div>
+        <h3>Pretérito Indefinido</h3>
+        <div class="subtitle">The "snapshot" tense</div>
+        <ul>
+          <li>Completed actions with a clear endpoint</li>
+          <li>Specific moments in time</li>
+          <li>Events in a sequence ("then... then...")</li>
+          <li>Actions that happened a specific number of times</li>
+          <li>Events that interrupted ongoing action</li>
+          <li>Changes in state or condition</li>
+        </ul>
+      </div>
+      <div class="tense-card imp-card">
+        <div class="emoji-badge">🌊</div>
+        <h3>Pretérito Imperfecto</h3>
+        <div class="subtitle">The "backdrop" tense</div>
+        <ul>
+          <li>Habitual or repeated past actions</li>
+          <li>Ongoing background states</li>
+          <li>Descriptions of people, places, things</li>
+          <li>Mental & emotional states in the past</li>
+          <li>Actions "in progress" when something happened</li>
+          <li>Polite requests & hypotheticals</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-wrap">
+      <div style="font-size:0.85rem;font-weight:600;color:#555;margin-bottom:4px;">How they sit on the timeline</div>
+      <div style="font-size:0.82rem;color:#999;margin-bottom:4px;">Pretérito = a fixed point. Imperfecto = a duration or backdrop.</div>
+      <div class="timeline-visual">
+        <div class="tl-line"></div>
+        <div class="tl-arrow"></div>
+        <div class="tl-past">past</div>
+        <div class="tl-now">now</div>
+        <div class="tl-bar" style="left:8%;width:30%;"></div>
+        <div class="tl-dot imp" style="left:8%;"></div>
+        <div class="tl-dot imp" style="left:38%;"></div>
+        <div class="tl-label imp" style="left:23%;">Imperfecto (duration)</div>
+        <div class="tl-dot pret" style="left:55%;"></div>
+        <div class="tl-label pret" style="left:55%;">Pretérito (point)</div>
+        <div class="tl-dot pret" style="left:72%;"></div>
+        <div class="tl-dot pret" style="left:84%;"></div>
+        <div class="tl-label pret" style="left:78%;bottom:-18px;">sequence</div>
+      </div>
+      <p style="font-size:0.85rem;color:#666;margin-top:8px;">The Imperfecto sets the scene — it's the background music. The Pretérito is the plot event that happens against that backdrop.</p>
+    </div>
+
+    <div class="tip-box">
+      <strong>The classic mental model:</strong> Think of the Imperfecto as the movie's <em>establishing shot</em> — the camera panning across a rainy night, a busy café, a child playing. The Pretérito is when the <em>action happens</em> — the phone rings, the stranger walks in, the glass shatters.
+    </div>
+
+    <div class="rule-block">
+      <h4><span class="rule-icon pret">P</span> Pretérito tells the story</h4>
+      <p>Use the Pretérito to narrate completed past events — things that <em>happened</em> and are now over. It answers "what happened?" and advances the narrative.</p>
+      <div class="example-mini">
+        <span class="highlight-pret">Entré</span> en la tienda, <span class="highlight-pret">compré</span> el pan y <span class="highlight-pret">volví</span> a casa.<br>
+        <span style="color:#999;">I entered the store, bought the bread, and went back home.</span>
+      </div>
+    </div>
+
+    <div class="rule-block">
+      <h4><span class="rule-icon imp">I</span> Imperfecto paints the scene</h4>
+      <p>Use the Imperfecto to describe the world as it <em>was</em> — setting, states, habits, and ongoing conditions. It answers "what was it like?" and creates context.</p>
+      <div class="example-mini">
+        <span class="highlight-imp">Era</span> de noche, <span class="highlight-imp">llovía</span> y la calle <span class="highlight-imp">estaba</span> vacía.<br>
+        <span style="color:#999;">It was nighttime, it was raining, and the street was empty.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONJUGATION -->
+  <div id="conjugation" class="section">
+    <div class="section-title">Conjugation Tables</div>
+    <div class="section-sub">Select a verb to see its full conjugation in both tenses.</div>
+
+    <div class="verb-select-row" id="verbBtns"></div>
+
+    <div id="conjDisplay"></div>
+
+    <hr class="divider">
+    <div class="section-title" style="font-size:1.4rem;margin-bottom:6px;">Irregular Pretéritos</div>
+    <div class="section-sub">These stems must be memorized — they don't follow -AR/-ER/-IR patterns.</div>
+    <div class="irreg-grid">
+      <div class="irreg-card"><div class="inf">ser / ir</div><div class="root">fui, fuiste, fue...</div><div class="forms">fui · fuiste · fue<br>fuimos · fuisteis · fueron</div></div>
+      <div class="irreg-card"><div class="inf">tener</div><div class="root">tuv-</div><div class="forms">tuve · tuviste · tuvo<br>tuvimos · tuvisteis · tuvieron</div></div>
+      <div class="irreg-card"><div class="inf">estar</div><div class="root">estuv-</div><div class="forms">estuve · estuviste · estuvo<br>estuvimos · estuvisteis · estuvieron</div></div>
+      <div class="irreg-card"><div class="inf">hacer</div><div class="root">hic-/hiz-</div><div class="forms">hice · hiciste · hizo<br>hicimos · hicisteis · hicieron</div></div>
+      <div class="irreg-card"><div class="inf">poder</div><div class="root">pud-</div><div class="forms">pude · pudiste · pudo<br>pudimos · pudisteis · pudieron</div></div>
+      <div class="irreg-card"><div class="inf">querer</div><div class="root">quis-</div><div class="forms">quise · quisiste · quiso<br>quisimos · quisisteis · quisieron</div></div>
+      <div class="irreg-card"><div class="inf">venir</div><div class="root">vin-</div><div class="forms">vine · viniste · vino<br>vinimos · vinisteis · vinieron</div></div>
+      <div class="irreg-card"><div class="inf">decir</div><div class="root">dij-</div><div class="forms">dije · dijiste · dijo<br>dijimos · dijisteis · dijeron</div></div>
+      <div class="irreg-card"><div class="inf">saber</div><div class="root">sup-</div><div class="forms">supe · supiste · supo<br>supimos · supisteis · supieron</div></div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Imperfecto irregulars:</strong> Only 3 verbs are irregular in the Imperfecto — <em>ser</em> (era, eras...), <em>ir</em> (iba, ibas...), and <em>ver</em> (veía, veías...). Everything else follows the regular patterns perfectly.
+    </div>
+  </div>
+
+  <!-- KEYWORDS -->
+  <div id="keywords" class="section">
+    <div class="section-title">Keywords & Time Cues</div>
+    <div class="section-sub">These words and phrases are strong signals for which tense to use.</div>
+
+    <div class="keyword-grid">
+      <div class="keyword-card pret">
+        <h4>Pretérito Signals</h4>
+        <ul class="kw-list">
+          <li><span class="kw">ayer</span><span class="kw-en">yesterday</span></li>
+          <li><span class="kw">anteayer</span><span class="kw-en">the day before yesterday</span></li>
+          <li><span class="kw">la semana pasada</span><span class="kw-en">last week</span></li>
+          <li><span class="kw">el año pasado</span><span class="kw-en">last year</span></li>
+          <li><span class="kw">el mes pasado</span><span class="kw-en">last month</span></li>
+          <li><span class="kw">hace + time</span><span class="kw-en">X ago</span></li>
+          <li><span class="kw">una vez / dos veces</span><span class="kw-en">once / twice</span></li>
+          <li><span class="kw">de repente</span><span class="kw-en">suddenly</span></li>
+          <li><span class="kw">en ese momento</span><span class="kw-en">at that moment</span></li>
+          <li><span class="kw">primero, luego, después</span><span class="kw-en">first, then, after</span></li>
+          <li><span class="kw">finalmente / por fin</span><span class="kw-en">finally / at last</span></li>
+        </ul>
+      </div>
+      <div class="keyword-card imp">
+        <h4>Imperfecto Signals</h4>
+        <ul class="kw-list">
+          <li><span class="kw">siempre</span><span class="kw-en">always</span></li>
+          <li><span class="kw">nunca</span><span class="kw-en">never</span></li>
+          <li><span class="kw">generalmente</span><span class="kw-en">generally</span></li>
+          <li><span class="kw">normalmente</span><span class="kw-en">normally</span></li>
+          <li><span class="kw">todos los días</span><span class="kw-en">every day</span></li>
+          <li><span class="kw">cada semana/año</span><span class="kw-en">every week/year</span></li>
+          <li><span class="kw">a veces</span><span class="kw-en">sometimes</span></li>
+          <li><span class="kw">con frecuencia</span><span class="kw-en">frequently</span></li>
+          <li><span class="kw">de niño/a</span><span class="kw-en">as a child</span></li>
+          <li><span class="kw">en aquel entonces</span><span class="kw-en">back then</span></li>
+          <li><span class="kw">mientras</span><span class="kw-en">while (ongoing)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Warning:</strong> Keywords are helpful hints, but not absolute rules. Context and meaning always take priority. <em>Siempre</em> can appear with the Pretérito: <em>Siempre llegó tarde</em> (He always arrived late — but now it's over). Judge by the speaker's intent, not just the word.
+    </div>
+
+    <hr class="divider">
+    <div style="font-size:1.1rem;font-weight:600;margin-bottom:20px;color:#1a1a2e;">The interrupted action pattern</div>
+    <div class="rule-block imp">
+      <h4><span class="rule-icon imp">→</span> Imperfecto + cuando + Pretérito</h4>
+      <p>One of the most common constructions: an ongoing action (Imperfecto) gets interrupted by a completed event (Pretérito). "Was doing X when Y happened."</p>
+      <div class="example-mini">
+        <span class="highlight-imp">Dormía</span> cuando el teléfono <span class="highlight-pret">sonó</span>.<br>
+        <span style="color:#999;">I was sleeping when the phone rang.</span><br><br>
+        <span class="highlight-imp">Estudiaba</span> cuando mis amigos <span class="highlight-pret">llegaron</span>.<br>
+        <span style="color:#999;">I was studying when my friends arrived.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDE BY SIDE -->
+  <div id="examples" class="section">
+    <div class="section-title">Side-by-Side Comparisons</div>
+    <div class="section-sub">The same verb — different tense, different meaning. See how context changes everything.</div>
+
+    <div class="example-card">
+      <div class="situation">Ser / Estar — Being</div>
+      <div class="example-pair">
+        <div class="example-item pret">
+          <div class="label">Pretérito</div>
+          <div class="es">El evento <span class="highlight-pret">fue</span> increíble.</div>
+          <div class="en">The event was incredible. (it happened, it's done)</div>
+        </div>
+        <div class="example-item imp">
+          <div class="label">Imperfecto</div>
+          <div class="es">El lugar <span class="highlight-imp">era</span> increíble.</div>
+          <div class="en">The place was incredible. (description of how it was)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="situation">Saber — Knowing</div>
+      <div class="example-pair">
+        <div class="example-item pret">
+          <div class="label">Pretérito</div>
+          <div class="es">Lo <span class="highlight-pret">supe</span> ayer.</div>
+          <div class="en">I found out yesterday. (moment of discovery)</div>
+        </div>
+        <div class="example-item imp">
+          <div class="label">Imperfecto</div>
+          <div class="es">Ya lo <span class="highlight-imp">sabía</span>.</div>
+          <div class="en">I already knew it. (an ongoing state of knowing)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="situation">Conocer — Knowing a person / place</div>
+      <div class="example-pair">
+        <div class="example-item pret">
+          <div class="label">Pretérito</div>
+          <div class="es"><span class="highlight-pret">Conocí</span> a María en París.</div>
+          <div class="en">I met María in Paris. (moment of meeting)</div>
+        </div>
+        <div class="example-item imp">
+          <div class="label">Imperfecto</div>
+          <div class="es">Ya <span class="highlight-imp">conocía</span> a María.</div>
+          <div class="en">I already knew María. (established acquaintance)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="situation">Querer — Wanting</div>
+      <div class="example-pair">
+        <div class="example-item pret">
+          <div class="label">Pretérito</div>
+          <div class="es">No <span class="highlight-pret">quiso</span> venir.</div>
+          <div class="en">He refused to come. (deliberate decision)</div>
+        </div>
+        <div class="example-item imp">
+          <div class="label">Imperfecto</div>
+          <div class="es">No <span class="highlight-imp">quería</span> venir.</div>
+          <div class="en">He didn't want to come. (a feeling, no decision implied)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="situation">Poder — Being able to</div>
+      <div class="example-pair">
+        <div class="example-item pret">
+          <div class="label">Pretérito</div>
+          <div class="es">Al final <span class="highlight-pret">pude</span> abrir la caja.</div>
+          <div class="en">In the end I managed to open the box. (success achieved)</div>
+        </div>
+        <div class="example-item imp">
+          <div class="label">Imperfecto</div>
+          <div class="es">No <span class="highlight-imp">podía</span> abrir la caja.</div>
+          <div class="en">I couldn't open the box. (state of inability, no resolution)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-card">
+      <div class="situation">Habit vs. Single Event</div>
+      <div class="example-pair">
+        <div class="example-item pret">
+          <div class="label">Pretérito</div>
+          <div class="es">El lunes <span class="highlight-pret">fui</span> al gimnasio.</div>
+          <div class="en">On Monday I went to the gym. (once, that specific Monday)</div>
+        </div>
+        <div class="example-item imp">
+          <div class="label">Imperfecto</div>
+          <div class="es">Los lunes <span class="highlight-imp">iba</span> al gimnasio.</div>
+          <div class="en">On Mondays I used to go to the gym. (recurring habit)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div id="rules" class="section">
+    <div class="section-title">Rules & Advanced Usage</div>
+    <div class="section-sub">Deep-dive into the patterns and edge cases that trip up learners.</div>
+
+    <div style="font-size:1rem;font-weight:600;color:#0f3460;margin-bottom:14px;">When to use Pretérito</div>
+
+    <div class="rule-block pret">
+      <h4><span class="rule-icon pret">1</span> Completed actions with a defined endpoint</h4>
+      <p>If the action is over and the speaker views it as complete, use Pretérito. There's often an implicit or explicit time boundary.</p>
+      <div class="example-mini"><span class="highlight-pret">Viví</span> en Madrid durante tres años. <span style="color:#999">// I lived in Madrid for three years (and no longer do).</span></div>
+    </div>
+
+    <div class="rule-block pret">
+      <h4><span class="rule-icon pret">2</span> Actions in a sequence / narrative chain</h4>
+      <p>When telling a story and listing events that happened one after another, each event is Pretérito. It drives the story forward.</p>
+      <div class="example-mini"><span class="highlight-pret">Me levanté</span>, <span class="highlight-pret">desayuné</span>, <span class="highlight-pret">salí</span> de casa y <span class="highlight-pret">tomé</span> el autobús. <span style="color:#999">// I got up, had breakfast, left home and took the bus.</span></div>
+    </div>
+
+    <div class="rule-block pret">
+      <h4><span class="rule-icon pret">3</span> Specific number of times</h4>
+      <p>If you can count the number of occurrences and you're giving a definite total, use Pretérito.</p>
+      <div class="example-mini"><span class="highlight-pret">Fui</span> tres veces a ese restaurante. <span style="color:#999">// I went to that restaurant three times.</span></div>
+    </div>
+
+    <div class="rule-block pret">
+      <h4><span class="rule-icon pret">4</span> Change of state or condition</h4>
+      <p>When a state <em>changed</em> at a specific moment, use Pretérito — even for verbs that are often descriptive.</p>
+      <div class="example-mini">De repente <span class="highlight-pret">tuve</span> miedo. <span style="color:#999">// Suddenly I became afraid. (a change, not a pre-existing state)</span></div>
+    </div>
+
+    <hr class="divider">
+    <div style="font-size:1rem;font-weight:600;color:#2d6a4f;margin-bottom:14px;">When to use Imperfecto</div>
+
+    <div class="rule-block imp">
+      <h4><span class="rule-icon imp">1</span> Habitual or repeated past actions</h4>
+      <p>Actions that used to happen regularly — routines, customs, habits. English often uses "used to" or "would" (in a habitual sense).</p>
+      <div class="example-mini">De niño, <span class="highlight-imp">comía</span> cereales cada mañana. <span style="color:#999">// As a child, I used to eat cereal every morning.</span></div>
+    </div>
+
+    <div class="rule-block imp">
+      <h4><span class="rule-icon imp">2</span> Descriptions of people, places, and things</h4>
+      <p>Physical descriptions, emotional states, and characteristics of the past — how things <em>were</em>.</p>
+      <div class="example-mini"><span class="highlight-imp">Era</span> alto y <span class="highlight-imp">tenía</span> el pelo oscuro. <span style="color:#999">// He was tall and had dark hair.</span></div>
+    </div>
+
+    <div class="rule-block imp">
+      <h4><span class="rule-icon imp">3</span> Ongoing mental & emotional states</h4>
+      <p>Feelings, opinions, and mental states that were ongoing (not events that happened once) use the Imperfecto.</p>
+      <div class="example-mini"><span class="highlight-imp">Creía</span> que era verdad. <span style="color:#999">// I believed it was true. (ongoing belief, not a moment of believing)</span></div>
+    </div>
+
+    <div class="rule-block imp">
+      <h4><span class="rule-icon imp">4</span> Background / setting in narrative</h4>
+      <p>The scene-setting that happens while the story's events (Pretérito) unfold. Answers "what was going on?"</p>
+      <div class="example-mini"><span class="highlight-imp">Llovía</span> mucho cuando <span class="highlight-pret">salimos</span> de casa. <span style="color:#999">// It was raining a lot when we left home.</span></div>
+    </div>
+
+    <div class="rule-block imp">
+      <h4><span class="rule-icon imp">5</span> Polite requests (softening)</h4>
+      <p>The Imperfecto is used in formal or polite speech to soften requests, making them sound less direct or demanding.</p>
+      <div class="example-mini"><span class="highlight-imp">Quería</span> preguntarle algo. <span style="color:#999">// I wanted to ask you something. (softer than "quiero")</span></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="section">
+    <div class="section-title">Practice Quiz</div>
+    <div class="section-sub">Choose the correct tense for each sentence. Read the context carefully!</div>
+    <div class="quiz-score">Score: <span id="scoreDisplay">0</span> / <span id="totalDisplay">0</span></div>
+    <br>
+    <div id="quizContainer"></div>
+  </div>
+
+</div>
+
+<script>
+const verbs = [
+  {
+    inf: 'hablar', en: 'to speak', type: 'AR',
+    pret: ['hablé','hablaste','habló','hablamos','hablasteis','hablaron'],
+    imp:  ['hablaba','hablabas','hablaba','hablábamos','hablabais','hablaban']
+  },
+  {
+    inf: 'comer', en: 'to eat', type: 'ER',
+    pret: ['comí','comiste','comió','comimos','comisteis','comieron'],
+    imp:  ['comía','comías','comía','comíamos','comíais','comían']
+  },
+  {
+    inf: 'vivir', en: 'to live', type: 'IR',
+    pret: ['viví','viviste','vivió','vivimos','vivisteis','vivieron'],
+    imp:  ['vivía','vivías','vivía','vivíamos','vivíais','vivían']
+  },
+  {
+    inf: 'ser', en: 'to be (perm.)', type: 'IRR',
+    pret: ['fui','fuiste','fue','fuimos','fuisteis','fueron'],
+    imp:  ['era','eras','era','éramos','erais','eran']
+  },
+  {
+    inf: 'tener', en: 'to have', type: 'IRR',
+    pret: ['tuve','tuviste','tuvo','tuvimos','tuvisteis','tuvieron'],
+    imp:  ['tenía','tenías','tenía','teníamos','teníais','tenían']
+  },
+  {
+    inf: 'ir', en: 'to go', type: 'IRR',
+    pret: ['fui','fuiste','fue','fuimos','fuisteis','fueron'],
+    imp:  ['iba','ibas','iba','íbamos','ibais','iban']
+  }
+];
+
+const pronouns = ['yo','tú','él/ella','nosotros','vosotros','ellos/as'];
+
+let currentVerb = 0;
+
+function buildConjTable(v) {
+  return `
+    <div style="margin-bottom:10px;font-size:1rem;font-weight:600;color:#1a1a2e;">
+      ${v.inf} <span style="color:#999;font-weight:400;font-size:0.85rem;">— ${v.en}</span>
+      <span class="badge ${v.type==='IRR'?'badge-pret':'badge-imp'}">${v.type}</span>
+    </div>
+    <div class="conj-table-wrap">
+      <div class="conj-header"><span>Pronoun</span><span style="color:#0f3460;">Pretérito</span><span style="color:#2d6a4f;">Imperfecto</span></div>
+      ${pronouns.map((p,i)=>`
+        <div class="conj-row">
+          <span class="pronoun">${p}</span>
+          <span class="form-pret">${v.pret[i]}</span>
+          <span class="form-imp">${v.imp[i]}</span>
+        </div>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;font-size:0.8rem;color:#666;">
+      <div><strong style="color:#0f3460;">Pretérito endings (${v.type==='AR'?'-AR':v.type==='ER'?'-ER':v.type==='IR'?'-IR':'irregular'}):</strong><br>
+      ${v.type==='AR'?'-é, -aste, -ó, -amos, -asteis, -aron':
+        v.type==='ER'||v.type==='IR'?'-í, -iste, -ió, -imos, -isteis, -ieron':
+        'irregular stem + these endings'}</div>
+      <div><strong style="color:#2d6a4f;">Imperfecto endings (${v.type==='AR'?'-AR':v.type==='ER'||v.type==='IR'?'-ER/IR':'irregular'}):</strong><br>
+      ${v.type==='AR'?'-aba, -abas, -aba, -ábamos, -abais, -aban':
+        v.type==='IR'&&v.inf==='ir'?'iba, ibas, iba, íbamos, ibais, iban (irregular)':
+        v.inf==='ser'?'era, eras, era, éramos, erais, eran (irregular)':
+        '-ía, -ías, -ía, -íamos, -íais, -ían'}</div>
+    </div>
+  `;
+}
+
+function renderVerbs() {
+  const container = document.getElementById('verbBtns');
+  container.innerHTML = verbs.map((v,i)=>`<button class="verb-btn ${i===currentVerb?'active':''}" onclick="selectVerb(${i})">${v.inf}</button>`).join('');
+  document.getElementById('conjDisplay').innerHTML = buildConjTable(verbs[currentVerb]);
+}
+
+function selectVerb(i) {
+  currentVerb = i;
+  renderVerbs();
+}
+
+const questions = [
+  { q: 'Cuando era joven, _____ (vivir) en Barcelona.', answer: 'Imperfecto', opts: ['Pretérito: viví','Imperfecto: vivía'], explain: 'Habitual state of living in the past — ongoing condition, use Imperfecto (vivía).' },
+  { q: 'Ayer _____ (hablar) con mi madre por teléfono.', answer: 'Pretérito', opts: ['Pretérito: hablé','Imperfecto: hablaba'], explain: '"Ayer" (yesterday) signals a completed, specific event → Pretérito (hablé).' },
+  { q: 'Todos los veranos, mi familia _____ (ir) a la playa.', answer: 'Imperfecto', opts: ['Pretérito: fue','Imperfecto: iba'], explain: '"Todos los veranos" signals a repeated habit → Imperfecto (iba).' },
+  { q: 'De repente, _____ (sonar) el teléfono.', answer: 'Pretérito', opts: ['Pretérito: sonó','Imperfecto: sonaba'], explain: '"De repente" (suddenly) signals an unexpected completed event → Pretérito (sonó).' },
+  { q: '_____ (ser) las 3 de la tarde cuando llegué a casa.', answer: 'Imperfecto', opts: ['Pretérito: fue','Imperfecto: era'], explain: 'Clock times in narrative are background setting → Imperfecto (era).' },
+  { q: 'El año pasado, _____ (viajar) a México dos veces.', answer: 'Pretérito', opts: ['Pretérito: viajé','Imperfecto: viajaba'], explain: '"Dos veces" (a counted number of times) with a completed year → Pretérito (viajé).' },
+  { q: 'Mientras _____ (leer), mi perro ladró.', answer: 'Imperfecto', opts: ['Pretérito: leí','Imperfecto: leía'], explain: '"Mientras" (while) introduces the ongoing background action → Imperfecto (leía). The dog barking (ladró) is the interrupting event.' },
+  { q: 'La semana pasada, _____ (conocer) a mis nuevos vecinos.', answer: 'Pretérito', opts: ['Pretérito: conocí','Imperfecto: conocía'], explain: '"Conocer" in Pretérito means "met for the first time" — a specific event → Pretérito (conocí).' },
+];
+
+let answers = new Array(questions.length).fill(null);
+let score = 0;
+
+function buildQuiz() {
+  const c = document.getElementById('quizContainer');
+  document.getElementById('totalDisplay').textContent = questions.length;
+  c.innerHTML = questions.map((q,i)=>`
+    <div class="quiz-card" id="qcard-${i}">
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-context">Choose the correct verb form:</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,j)=>`<button class="quiz-opt" id="qopt-${i}-${j}" onclick="answer(${i},${j},'${q.answer===q.opts[j].split(':')[0].trim()?'correct':'wrong'}')">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function answer(qi, oi, result) {
+  if(answers[qi] !== null) return;
+  answers[qi] = result;
+  const fb = document.getElementById(`qfb-${qi}`);
+  const opts = document.querySelectorAll(`[id^="qopt-${qi}-"]`);
+  opts.forEach(o => { o.disabled = true; });
+  document.getElementById(`qopt-${qi}-${oi}`).classList.add(result);
+  if(result === 'correct') {
+    score++;
+    fb.className = 'quiz-feedback show correct';
+    fb.textContent = '✓ Correct! ' + questions[qi].explain;
+  } else {
+    fb.className = 'quiz-feedback show wrong';
+    fb.textContent = '✗ Not quite. ' + questions[qi].explain;
+    opts.forEach((o,j) => {
+      if(questions[qi].answer === questions[qi].opts[j].split(':')[0].trim()) o.classList.add('correct');
+    });
+  }
+  document.getElementById('scoreDisplay').textContent = score;
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id === 'conjugation') renderVerbs();
+  if(id === 'quiz') buildQuiz();
+}
+
+renderVerbs();
+</script>
+</body>
+</html>
